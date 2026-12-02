@@ -23,31 +23,35 @@ SOURCE = 'Bar Finch Food Bible'
 SOURCE_DATE = 'November 2026'
 
 A = {
+    # ---- new on the 2 December 2026 menu
+    'olives': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'salmon': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'soup': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'carpaccio': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'steamers': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'halflobster': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'pasta': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'turkeypie': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'catch': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'pigs': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'salsaverde': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
     # ---- bar snacks
     'caviar': dict(raw='Fish & Gluten, and Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['fish', 'gluten', 'milk']),
     # ---- starters
     'reuben': dict(raw='Milk/dairy, sulphites, gluten, egg, mustard.',
                    contains=['milk', 'sulphites', 'gluten', 'eggs', 'mustard']),
-    'tartare': dict(raw='Gluten, eggs, fish, mustard, soya, sulphites. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'eggs', 'fish', 'mustard', 'soya', 'sulphites']),
     'crabcakes': dict(raw='Shellfish/crustaceans, egg, mustard, milk and gluten.',
                       contains=['crustaceans', 'eggs', 'mustard', 'milk', 'gluten']),
     'artichoke': dict(raw='Tree Nuts, Sesame, Dairy, Gluten, Sulphites. (Given by Bar Finch on 10 November 2026.)',
         contains=['nuts', 'sesame', 'milk', 'gluten', 'sulphites']),
-    'lobster': dict(raw='Crustaceans, milk, celery. (Given by Bar Finch on 10 November 2026.)',
-        contains=['crustaceans', 'milk', 'celery']),
     'souffle': dict(raw='Milk, gluten, eggs. (Given by Bar Finch on 10 November 2026.)',
         contains=['milk', 'gluten', 'eggs']),
     'caesar': dict(raw='Fish, milk, egg, mustard, gluten, sulphites.',
                    contains=['fish', 'milk', 'eggs', 'mustard', 'gluten', 'sulphites']),
     # ---- mains
-    'trout': dict(raw='Fish, sulphites. (Given by Bar Finch on 10 November 2026.)',
-        contains=['fish', 'sulphites']),
     'hamburger': dict(raw='Gluten, milk, mustard, egg; sulphites. The kitchen\'s later description sheet says: DOES NOT CONTAIN EGG.',
                       contains=['gluten', 'milk', 'mustard', 'sulphites'], no=['eggs']),
-    'potpie': dict(raw='Gluten, Milk, Eggs, Sulphites, Mustard. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'milk', 'eggs', 'sulphites', 'mustard']),
     'steakfrites': dict(raw='Sulphites, Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['sulphites', 'milk']),
     'piccata': dict(raw='Milk and sulphites.',
@@ -69,8 +73,6 @@ A = {
                       contains=['eggs', 'milk', 'sulphites']),
     'peppercorn': dict(raw='Sulphites',
                        contains=['sulphites']),
-    'holstein': dict(raw='Fish, sulphites, mustard, milk. (Given by Bar Finch on 10 November 2026.)',
-        contains=['fish', 'sulphites', 'mustard', 'milk']),
     'tiramisu': dict(raw='Milk, egg, gluten, sulphites',
                      contains=['milk', 'eggs', 'gluten', 'sulphites']),
     'lemonpie': dict(raw='Gluten, Eggs, Milk. (Given by Bar Finch on 10 November 2026.)',
@@ -90,6 +92,26 @@ A = {
 #   - if the allergen applies, add it to `contains` above and delete the question;
 #   - if it does not, keep the question's line but start the note with 'KITCHEN CONFIRMED NO:' and the date.
 QUERIES = {
+    'olives': [
+        ('nuts', 'The dish is olives and nuts.'),
+    ],
+    'salmon': [
+        ('fish', 'The dish is salmon.'),
+    ],
+    'steamers': [
+        ('molluscs', 'Steamers are clams.'),
+        ('milk', 'Served with garlic butter.'),
+    ],
+    'halflobster': [
+        ('crustaceans', 'The dish is lobster.'),
+        ('sulphites', 'Served with fries, and the fries entry lists sulphites.'),
+    ],
+    'pasta': [
+        ('gluten', 'The dish is pasta.'),
+    ],
+    'catch': [
+        ('fish', 'The dish is the fish of the day.'),
+    ],
     'steakfrites': [
         ('eggs', 'KITCHEN CONFIRMED NO (10 November 2026): mayonnaise is an extra on request, not part of the dish.'),
     ],
