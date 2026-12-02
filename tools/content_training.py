@@ -64,11 +64,13 @@ COURSES = [
   # =====================================================================================================
   dict(id='menu', title='Know the menu', blurb='Every dish, section by section: what is on the plate and what to say about it.', lessons=[
     dict(id='snacks', title='Snacks and starters', cards=[
-      ('Olives & nuts', '{d:olives}: a bowl of olives and nuts to have with a drink. The menu does not say which, so ask the kitchen.'),
+      ('Olives & nuts', '{d:olives}: Gordal olives, a large Spanish green olive, marinated with shallots, garlic, rosemary and guindilla peppers. Ask the kitchen which nuts are served with them.'),
       ('Oscietra caviar', '{d:caviar}: 30 g of Oscietra caviar with game chips, crème fraîche and chives. Oscietra is a variety of sturgeon caviar with a delicate, nutty flavour. One caviar spoon per table for up to four guests, two for more than four.'),
       ('The Reuben', '{d:reuben}: pulled pastrami, made from beef brisket, and Emmental in multigrain sourdough toasted in beef fat. It is served over fennel kraut dressed with Thousand Island.'),
       ('Dorset crab cakes', '{d:crabcakes}: brown and white crab meat with herbs, on a dry mashed-potato base. Served with preserved-lemon tartare sauce and a herb salad.'),
-      ('Named on the menu, not yet written up', 'The menu gives only the names of the {d:salmon}, the {d:carpaccio} and the {d:steamers}. Carpaccio is raw beef, sliced very thin. Steamers are steamed clams, served here with garlic butter and parsley. Ask the kitchen for the rest before you describe them.'),
+      ('Smoked salmon', '{d:salmon}: thinly sliced and dressed with olive oil, crispy capers, lemon zest and dill.'),
+      ('Beef carpaccio', '{d:carpaccio}: thinly sliced raw beef fillet, finished with olive oil, sea salt and horseradish.'),
+      ('New England steamers', '{d:steamers}: clams steamed with garlic and parsley butter. “Steamers” is the New England name for steamed clams.'),
       ('Soup of the day', '{d:soup}: it changes. Ask the kitchen what it is, and what is in it, before every service.'),
       ('Roasted Jerusalem artichokes', '{d:artichoke}: Jerusalem artichokes, halved and roasted, dressed with walnut mole on a bed of black garlic purée. Mixed with Castelfranco, a lightly bitter Italian chicory, and finished with artichoke crisps and sesame oil.'),
       ('Parmesan soufflé', '{d:souffle}: a roux-based soufflé with Parmesan and fresh truffle, finished with a béchamel-style sauce with more Parmesan and truffle. Twice-baked: cooked once, then baked again for service.'),
@@ -78,7 +80,7 @@ COURSES = [
       ('What are the roasted Jerusalem artichokes dressed with?', ['Walnut mole', 'House dressing', 'Caesar dressing', 'Brown butter'], 0, 'A walnut mole, on a bed of black garlic purée.'),
       ('What does “twice-baked” mean for the soufflé?', ['Cooked once, then baked again for service', 'Baked at twice the heat', 'Two soufflés per portion', 'Baked in two layers'], 0, 'It is cooked once, then baked again for service.'),
       ('Carpaccio is…', ['Raw beef, sliced very thin', 'Cured ham', 'Smoked beef', 'Beef cooked slowly in fat'], 0, 'Raw beef, sliced very thin. Tell a guest who avoids raw meat.'),
-      ('New England steamers are…', ['Steamed clams', 'Steamed dumplings', 'Mussels in cream', 'Lobster rolls'], 0, 'A New England name for steamed clams. Ours come with garlic butter and parsley.'),
+      ('New England steamers are…', ['Steamed clams', 'Steamed dumplings', 'Mussels in cream', 'Lobster rolls'], 0, 'A New England name for steamed clams. Ours are steamed with garlic and parsley butter.'),
       ('What is the Reuben’s bread toasted in?', ['Beef fat', 'Brown butter', 'Olive oil', 'Clarified butter'], 0, 'Beef fat. Worth knowing for a guest who does not eat beef.'),
       ('What is the base of the crab cakes?', ['Dry mashed potato', 'Rice', 'Polenta', 'Chickpeas'], 0, 'Dry mashed potato binds the crab and herbs.'),
       ('Which starter comes with chicken?', ['{d:caesar}', '{d:artichoke}', '{d:crabcakes}', '{d:salmon}'], 0, 'The Bar Finch Caesar is a chicken Caesar.'),
@@ -86,7 +88,8 @@ COURSES = [
     ]),
     dict(id='mains', title='Mains', cards=[
       ('Bar Finch hamburger', '{d:hamburger}: aged beef, a blend of rib cap and chuck, seared in beef fat. In a potato bun with American cheese, slow-cooked onions, pickles, ketchup and American mustard.'),
-      ('Half a lobster & fries, and Tom’s turkey pie', 'The menu gives only the names of the {d:halflobster} and the {d:turkeypie}. Ask the kitchen how each is made and served before you describe it.'),
+      ('Half a lobster & fries', '{d:halflobster}: the lobster is steamed, cut in half and grilled, then served with garlic and parsley butter and fries.'),
+      ('Tom’s turkey pie', '{d:turkeypie}: a puff pastry pot pie filled with turkey, cranberries, pistachios, chestnuts and herbs.'),
       ('Dishes that change', 'The {d:pasta} and the {d:catch} change, like the soup. Ask the kitchen what they are, and what is in them, before every service. The catch is sold at market price.'),
       ('Steak frites', '{d:steakfrites}: 40-day-aged ribeye cooked in beef fat, finished with herb-infused brown butter and smoked bone-marrow butter. Served with fries. Cooked pink or well done.'),
       ('Chicken piccata', '{d:piccata}: poussin, pan-roasted and finished in the oven, with a reduction of roasted chicken stock and wine, capers and parsley.'),
@@ -103,8 +106,8 @@ COURSES = [
       ('The green sides', '{d:sweetheart}: sweetheart cabbage, refreshed until crisp and dressed with olive oil, lemon juice, salt and pepper. {d:mixedleaf}: soft leaves in the house dressing, finished with mint, parsley and dill. {d:greensbeans}: green beans and spinach, blanched and warmed in a butter emulsion.'),
       ('Béarnaise', '{d:bearnaise}: egg yolks and clarified butter, emulsified with a reduction of white wine vinegar and herbs: tarragon and parsley.'),
       ('Peppercorn sauce', '{d:peppercorn}: made from the pan flavours and crushed peppercorns, deglazed with brandy and port.'),
-      ('Salsa verde', '{d:salsaverde}: Italian for “green sauce”. The menu gives only the name, so ask the kitchen what is in ours.'),
-      ('Pigs in blankets', '{d:pigs}: small sausages wrapped in bacon. Ask the kitchen for the details.'),
+      ('Salsa verde', '{d:salsaverde}: Italian for “green sauce”. Ours is parsley, chervil, coriander, basil and chives with Dijon mustard, olive oil and vinegar.'),
+      ('Pigs in blankets', '{d:pigs}: cocktail sausages wrapped in bacon.'),
     ], quiz=[
       ('What are the fries soaked in overnight?', ['Vinegar', 'Brine', 'Milk', 'Beef fat'], 0, 'Vinegar.'),
       ('Which of these is NOT one of our three sauces?', ['Thousand Island', 'Béarnaise', 'Peppercorn', 'Salsa verde'], 0, 'The three sauces are Béarnaise, peppercorn and salsa verde.'),
@@ -114,16 +117,16 @@ COURSES = [
     ]),
     dict(id='desserts', title='Desserts', cards=[
       ('Tiramisu', '{d:tiramisu}: made in house. Coffee-soaked ladyfingers layered with mascarpone cream and finished with grated chocolate. It contains alcohol: Disaronno and marsala.'),
-      ('Apple tarte Tatin', '{d:tartetatin}: a tarte Tatin is a French upside-down tart of caramelised apples, baked under pastry. The menu gives only the name, so ask the kitchen how ours is served.'),
+      ('Apple tarte Tatin', '{d:tartetatin}: a classic upside-down apple tart made with rough puff pastry, served with vanilla ice cream.'),
       ('Chocolate cremoso', '{d:cremoso}: a rich, dense chocolate cream made with eggs, double cream and milk, finished with olive oil and sea salt.'),
-      ('Limoncello ice cream', '{d:icecream}: limoncello is an Italian lemon liqueur, so this contains alcohol. The menu gives only the name, so ask the kitchen for the details.'),
+      ('Limoncello ice cream', '{d:icecream}: made in house with limoncello and rich cream. Limoncello is an Italian lemon liqueur, so this contains alcohol.'),
       ('Beignets', '{d:beignet}: three pieces of deep-fried, squared doughnut dough, crisp outside and soft within, with crème fraîche and homemade jam.'),
     ], quiz=[
       ('Which two drinks are in the tiramisu?', ['Disaronno and marsala', 'Brandy and port', 'Rum and coffee liqueur', 'Sherry and brandy'], 0, 'Disaronno and marsala. Tell a guest who avoids alcohol.'),
       ('How many beignets are in a portion?', ['Three', 'Two', 'Four', 'Five'], 0, 'Three pieces.'),
       ('What finishes the chocolate cremoso?', ['Olive oil and sea salt', 'Grated chocolate', 'Caramel', 'Crème fraîche'], 0, 'Olive oil and sea salt.'),
       ('Which dessert is made with an Italian lemon liqueur?', ['{d:icecream}', '{d:cremoso}', '{d:beignet}', '{d:tartetatin}'], 0, 'Limoncello is an Italian lemon liqueur. Tell a guest who avoids alcohol.'),
-      ('A tarte Tatin is…', ['An upside-down tart of caramelised apples', 'A lemon tart with meringue', 'A custard tart', 'A chocolate tart with sea salt'], 0, 'Apples caramelised in butter and sugar, baked under pastry and turned out.'),
+      ('A tarte Tatin is…', ['An upside-down tart of caramelised apples', 'A lemon tart with meringue', 'A custard tart', 'A chocolate tart with sea salt'], 0, 'An upside-down apple tart. Ours is made with rough puff pastry and served with vanilla ice cream.'),
     ]),
     dict(id='table', title='At the table', cards=[
       ('Portions', 'Caviar: 30 g. Lobster: half, with fries. Beignets: three pieces.'),
@@ -176,7 +179,7 @@ COURSES = [
       ('To blanch is to…', ['Boil briefly, then cool', 'Fry until golden', 'Soak overnight', 'Brown under the grill'], 0, 'The green beans and spinach are blanched first.'),
     ]),
     dict(id='beef', title='The beef on the menu', cards=[
-      ('Carpaccio', 'The {d:carpaccio} is raw beef, sliced very thin. The menu does not say which cut, so ask the kitchen.'),
+      ('Carpaccio', 'The {d:carpaccio} is raw beef fillet, sliced very thin and finished with olive oil, sea salt and horseradish.'),
       ('Brisket and pastrami', 'Pastrami is seasoned, cured beef. Ours, in the {d:reuben}, is made from brisket and pulled.'),
       ('Rib cap and chuck', 'The {d:hamburger} is aged beef, a blend of rib cap and chuck. Rib cap is the highly marbled outer muscle of the rib. Chuck is a flavourful cut from the shoulder.'),
       ('The steak', 'The steak in the {d:steakfrites} is ribeye, aged for 40 days. Dry-aged beef is matured under controlled conditions to intensify its flavour. It is cooked in beef fat and finished with herb-infused brown butter and smoked bone-marrow butter. Bone marrow is the rich centre of beef bones.'),
@@ -194,7 +197,7 @@ COURSES = [
       ('Mexico', 'Mole is a Mexican-style sauce or paste, traditionally made by blending chillies, spices, seeds or nuts. Ours, in the {d:artichoke}, is a walnut mole.'),
       ('America', 'The {d:reuben}, with its pastrami and Thousand Island, and the {d:hamburger}, with American cheese and American mustard in a potato bun. {d:steamers} are a New England name for steamed clams.'),
       ('Central Europe', 'A schnitzel is meat coated in crumbs and fried. Mangalitza is a heritage Hungarian pig breed. Emmental is a Swiss-style cheese.'),
-      ('Britain', 'Dorset crab, in the {d:crabcakes}, and pigs in blankets: small sausages wrapped in bacon.'),
+      ('Britain', 'Dorset crab, in the {d:crabcakes}, and pigs in blankets: cocktail sausages wrapped in bacon.'),
     ], quiz=[
       ('Which is a Hungarian breed of pig?', ['Mangalitza', 'Oscietra', 'Castelfranco', 'Poussin'], 0, 'Mangalitza, known for rich, marbled pork.'),
       ('“Tiramisu” means…', ['Pick me up', 'Little cake', 'Coffee cream', 'In layers'], 0, 'Italian for “pick me up”.'),

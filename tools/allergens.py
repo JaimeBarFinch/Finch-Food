@@ -18,25 +18,35 @@
 #   celery gluten crustaceans eggs fish lupin milk molluscs mustard nuts peanuts sesame soya sulphites
 
 # Allergen lists come from the Food Bible PDF (November 2026), then from the answers Bar Finch gave on
-# 10 November 2026 to the open questions (marked in each `raw`). A dish with no answer yet is open=True.
+# 10 November and 2 December 2026 (marked in each `raw`). A dish with no answer yet is open=True.
 SOURCE = 'Bar Finch Food Bible'
 SOURCE_DATE = 'November 2026'
 
 A = {
     # ---- new on the 2 December 2026 menu
-    'olives': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'salmon': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'olives': dict(raw='Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['sulphites']),
+    'salmon': dict(raw='Fish, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['fish', 'sulphites']),
     'soup': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'carpaccio': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'steamers': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'halflobster': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'carpaccio': dict(raw='Mustard, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['mustard', 'sulphites']),
+    'steamers': dict(raw='Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'sulphites']),
+    'halflobster': dict(raw='Milk. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk']),
     'pasta': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'turkeypie': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'turkeypie': dict(raw='Gluten, Milk, Mustard, Tree nuts, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['gluten', 'milk', 'mustard', 'nuts', 'sulphites']),
     'catch': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'pigs': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'salsaverde': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
-    'tartetatin': dict(raw='', contains=[], open=True),   # on the 2 December 2026 dessert menu; no allergen list given yet
-    'icecream': dict(raw='', contains=[], open=True),   # on the 2 December 2026 dessert menu; no allergen list given yet
+    'pigs': dict(raw='Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['sulphites']),
+    'salsaverde': dict(raw='Mustard, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['mustard', 'sulphites']),
+    'tartetatin': dict(raw='Gluten, Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['gluten', 'milk', 'sulphites']),
+    'icecream': dict(raw='Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'sulphites']),
     # ---- bar snacks
     'caviar': dict(raw='Fish & Gluten, and Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['fish', 'gluten', 'milk']),
@@ -91,25 +101,14 @@ A = {
 #   - if it does not, keep the question's line but start the note with 'KITCHEN CONFIRMED NO:' and the date.
 QUERIES = {
     'olives': [
-        ('nuts', 'The dish is olives and nuts.'),
-    ],
-    'salmon': [
-        ('fish', 'The dish is salmon.'),
+        ('nuts', 'The menu calls the dish “Olives & nuts”, and the list given on 2 December 2026 does not mention nuts.'),
     ],
     'steamers': [
-        ('molluscs', 'The dish is steamed clams.'),
-        ('milk', 'Served with garlic butter.'),
+        ('molluscs', 'The dish is clams, and the list given on 2 December 2026 does not mention molluscs.'),
     ],
     'halflobster': [
-        ('crustaceans', 'The dish is lobster.'),
+        ('crustaceans', 'The dish is lobster, and the list given on 2 December 2026 does not mention crustaceans.'),
         ('sulphites', 'Served with fries, and the fries entry lists sulphites.'),
-    ],
-    'tartetatin': [
-        ('gluten', 'A tarte Tatin is baked under pastry.'),
-        ('milk', 'A tarte Tatin is normally made with butter.'),
-    ],
-    'icecream': [
-        ('milk', 'The dish is ice cream.'),
     ],
     'pasta': [
         ('gluten', 'The dish is pasta.'),
