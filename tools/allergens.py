@@ -31,10 +31,10 @@ A = {
     'soup': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
     'carpaccio': dict(raw='Mustard, Sulphites. (Given by Bar Finch on 2 December 2026.)',
         contains=['mustard', 'sulphites']),
-    'steamers': dict(raw='Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
-        contains=['milk', 'sulphites']),
-    'halflobster': dict(raw='Milk. (Given by Bar Finch on 2 December 2026.)',
-        contains=['milk']),
+    'steamers': dict(raw='Milk, Sulphites. Molluscs added on review, with Bar Finch’s agreement, because the dish is clams. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'sulphites', 'molluscs']),
+    'halflobster': dict(raw='Milk. Crustaceans and sulphites added on review, with Bar Finch’s agreement, because the dish is lobster and the fries list sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'crustaceans', 'sulphites']),
     'pasta': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
     'turkeypie': dict(raw='Gluten, Milk, Mustard, Tree nuts, Sulphites. (Given by Bar Finch on 2 December 2026.)',
         contains=['gluten', 'milk', 'mustard', 'nuts', 'sulphites']),
@@ -102,13 +102,6 @@ A = {
 QUERIES = {
     'olives': [
         ('nuts', 'The menu calls the dish “Olives & nuts”, and the list given on 2 December 2026 does not mention nuts.'),
-    ],
-    'steamers': [
-        ('molluscs', 'The dish is clams, and the list given on 2 December 2026 does not mention molluscs.'),
-    ],
-    'halflobster': [
-        ('crustaceans', 'The dish is lobster, and the list given on 2 December 2026 does not mention crustaceans.'),
-        ('sulphites', 'Served with fries, and the fries entry lists sulphites.'),
     ],
     'pasta': [
         ('gluten', 'The dish is pasta.'),
