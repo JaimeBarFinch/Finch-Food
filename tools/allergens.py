@@ -18,36 +18,52 @@
 #   celery gluten crustaceans eggs fish lupin milk molluscs mustard nuts peanuts sesame soya sulphites
 
 # Allergen lists come from the Food Bible PDF (November 2026), then from the answers Bar Finch gave on
-# 10 November 2026 to the open questions (marked in each `raw`). A dish with no answer yet is open=True.
+# 10 November and 2 December 2026 (marked in each `raw`). A dish with no answer yet is open=True.
 SOURCE = 'Bar Finch Food Bible'
 SOURCE_DATE = 'November 2026'
 
 A = {
+    # ---- new on the 2 December 2026 menu
+    'olives': dict(raw='Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['sulphites']),
+    'salmon': dict(raw='Fish, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['fish', 'sulphites']),
+    'soup': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'carpaccio': dict(raw='Mustard, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['mustard', 'sulphites']),
+    'steamers': dict(raw='Milk, Sulphites. Molluscs added on review, with Bar Finch’s agreement, because the dish is clams. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'sulphites', 'molluscs']),
+    'halflobster': dict(raw='Milk. Crustaceans and sulphites added on review, with Bar Finch’s agreement, because the dish is lobster and the fries list sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'crustaceans', 'sulphites']),
+    'pasta': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'turkeypie': dict(raw='Gluten, Milk, Mustard, Tree nuts, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['gluten', 'milk', 'mustard', 'nuts', 'sulphites']),
+    'catch': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'pigs': dict(raw='Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['sulphites']),
+    'salsaverde': dict(raw='Mustard, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['mustard', 'sulphites']),
+    'tartetatin': dict(raw='Gluten, Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['gluten', 'milk', 'sulphites']),
+    'icecream': dict(raw='Milk, Sulphites. (Given by Bar Finch on 2 December 2026.)',
+        contains=['milk', 'sulphites']),
     # ---- bar snacks
     'caviar': dict(raw='Fish & Gluten, and Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['fish', 'gluten', 'milk']),
     # ---- starters
     'reuben': dict(raw='Milk/dairy, sulphites, gluten, egg, mustard.',
                    contains=['milk', 'sulphites', 'gluten', 'eggs', 'mustard']),
-    'tartare': dict(raw='Gluten, eggs, fish, mustard, soya, sulphites. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'eggs', 'fish', 'mustard', 'soya', 'sulphites']),
     'crabcakes': dict(raw='Shellfish/crustaceans, egg, mustard, milk and gluten.',
                       contains=['crustaceans', 'eggs', 'mustard', 'milk', 'gluten']),
     'artichoke': dict(raw='Tree Nuts, Sesame, Dairy, Gluten, Sulphites. (Given by Bar Finch on 10 November 2026.)',
         contains=['nuts', 'sesame', 'milk', 'gluten', 'sulphites']),
-    'lobster': dict(raw='Crustaceans, milk, celery. (Given by Bar Finch on 10 November 2026.)',
-        contains=['crustaceans', 'milk', 'celery']),
     'souffle': dict(raw='Milk, gluten, eggs. (Given by Bar Finch on 10 November 2026.)',
         contains=['milk', 'gluten', 'eggs']),
     'caesar': dict(raw='Fish, milk, egg, mustard, gluten, sulphites.',
                    contains=['fish', 'milk', 'eggs', 'mustard', 'gluten', 'sulphites']),
     # ---- mains
-    'trout': dict(raw='Fish, sulphites. (Given by Bar Finch on 10 November 2026.)',
-        contains=['fish', 'sulphites']),
     'hamburger': dict(raw='Gluten, milk, mustard, egg; sulphites. The kitchen\'s later description sheet says: DOES NOT CONTAIN EGG.',
                       contains=['gluten', 'milk', 'mustard', 'sulphites'], no=['eggs']),
-    'potpie': dict(raw='Gluten, Milk, Eggs, Sulphites, Mustard. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'milk', 'eggs', 'sulphites', 'mustard']),
     'steakfrites': dict(raw='Sulphites, Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['sulphites', 'milk']),
     'piccata': dict(raw='Milk and sulphites.',
@@ -69,16 +85,10 @@ A = {
                       contains=['eggs', 'milk', 'sulphites']),
     'peppercorn': dict(raw='Sulphites',
                        contains=['sulphites']),
-    'holstein': dict(raw='Fish, sulphites, mustard, milk. (Given by Bar Finch on 10 November 2026.)',
-        contains=['fish', 'sulphites', 'mustard', 'milk']),
     'tiramisu': dict(raw='Milk, egg, gluten, sulphites',
                      contains=['milk', 'eggs', 'gluten', 'sulphites']),
-    'lemonpie': dict(raw='Gluten, Eggs, Milk. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'eggs', 'milk']),
     'cremoso': dict(raw='Milk, Eggs.',
                     contains=['milk', 'eggs']),
-    'semifreddo': dict(raw='Milk, egg; sulphites.',
-                       contains=['milk', 'eggs', 'sulphites']),
     'beignet': dict(raw='Gluten, egg, milk. (Given by Bar Finch on 10 November 2026.)',
         contains=['gluten', 'eggs', 'milk']),
 }
@@ -90,6 +100,15 @@ A = {
 #   - if the allergen applies, add it to `contains` above and delete the question;
 #   - if it does not, keep the question's line but start the note with 'KITCHEN CONFIRMED NO:' and the date.
 QUERIES = {
+    'olives': [
+        ('nuts', 'The menu calls the dish “Olives & nuts”, and the list given on 2 December 2026 does not mention nuts.'),
+    ],
+    'pasta': [
+        ('gluten', 'The dish is pasta.'),
+    ],
+    'catch': [
+        ('fish', 'The dish is the fish of the day.'),
+    ],
     'steakfrites': [
         ('eggs', 'KITCHEN CONFIRMED NO (10 November 2026): mayonnaise is an extra on request, not part of the dish.'),
     ],

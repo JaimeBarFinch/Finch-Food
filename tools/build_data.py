@@ -48,7 +48,7 @@ UNSURE = r'likely|may |tbc|confirm'
 IMPLIES = {
     'milk': r'butter|cream|crème|creme|cheese|milk|dairy|yoghurt|yogurt|custard|gorgonzola|emmental|parmesan|mascarpone|mozzarella|ricotta|burrata',
     'eggs': r'eggs?|soufflé|souffle|mayonnaise|mayo|meringue|custard|aioli|aïoli|hollandaise',
-    'fish': r'anchovy|anchovies|caviar|roe|tuna|trout|salmon|cod|hake|bass|bream|mackerel|sardines?|worcestershire',
+    'fish': r'fish|anchovy|anchovies|caviar|roe|tuna|trout|salmon|cod|hake|bass|bream|mackerel|sardines?|worcestershire',
     'crustaceans': r'crab|langoustines?|prawns?|lobster|shrimps?|crayfish',
     'molluscs': r'oysters?|mussels?|clams?|squid|octopus|scallops?|snails?|cuttlefish',
     'gluten': r'bread|sourdough|bun|buns|brioche|focaccia|croutons?|breadcrumbs?|crumbs|flour|batter|tempura|cake|cakes|biscuits?|ladyfingers|dough|doughnut|pastry|pasta(?! spoon)|noodles?|couscous|wheat|barley|rye|soy sauce',
@@ -67,9 +67,9 @@ CLAIMS = r'\b[a-z]+[- ]free\b|free from|safe for|suitable for'
 # Facts that the guide and the courses state in words. Each word must appear in the notes of exactly
 # these dishes; if a recipe changes, the build stops and the guide has to be rewritten.
 MENTIONS = [
-    (r'anchov', {'tartare', 'caesar', 'holstein'}, 'anchovy'),
+    (r'anchov', {'caesar'}, 'anchovy'),
     (r'beef fat', {'reuben', 'hamburger', 'steakfrites'}, 'beef fat'),
-    (r'honey', {'schnitzel', 'semifreddo'}, 'honey'),
+    (r'honey', {'schnitzel'}, 'honey'),
     (r'\bbrin', {'caesar', 'schnitzel'}, 'brine'),
 ]
 
@@ -197,12 +197,12 @@ def build():
         for w in words:
             need(w.lower() in v.lower(), f'{did}.{key} no longer says "{w}": the guide and the courses still do')
     has('beignet', 'portion', 'Three')
-    has('lobster', 'portion', 'Half or whole')
     has('caviar', 'name', '30 g')
+    has('caviar', 'plate', 'game chips')
+    need({k for k, d in D.items() if d['section'] == 'sauces'} == {'bearnaise', 'peppercorn', 'salsaverde'}, 'the sauces have changed: the guide and the sides lesson name all three')
+    need(all(D[k]['flag'].startswith('It changes') or 'change' in D[k]['flag'] for k in ('soup', 'pasta', 'catch')), 'soup, pasta and catch must be flagged as changing')
     has('caviar', 'service', 'One caviar spoon per table for up to four guests', 'Two spoons')
     has('caviar', 'flag', 'by hand')
-    has('potpie', 'flag', '25 minutes')
-    has('potpie', 'plate', 'puff pastry', 'chestnut mushrooms')
     has('artichoke', 'plate', 'walnut mole', 'sesame oil')
     has('souffle', 'making', 'cooked once, then baked again')
     has('steakfrites', 'plate', 'ribeye')
@@ -217,13 +217,13 @@ def build():
     has('mash', 'service', 'Pasta spoon')
     has('mixedleaf', 'service', 'Starter fork')
     has('greensbeans', 'service', 'Starter fork')
-    for did in ('tiramisu', 'lemonpie', 'beignet'):
+    for did in ('tiramisu', 'beignet'):
         has(did, 'service', 'Dessert spoon and starter fork')
-    for did in ('cremoso', 'semifreddo'):
+    for did in ('cremoso',):
         need(D[did].get('service') == 'Dessert spoon.', f'{did}: no longer "Dessert spoon." only: the table lesson says spoon only')
     has('tiramisu', 'alcohol', 'Disaronno and marsala')
     has('peppercorn', 'alcohol', 'brandy and port')
-    has('semifreddo', 'alcohol', 'brandy')
+    has('icecream', 'alcohol', 'limoncello')
     need(len(SECTIONS) == 6, 'the guide says "six sections"')
     need(all(any(d['section'] == s for d in D.values()) for s in SEC), 'a section has no dishes')
 
