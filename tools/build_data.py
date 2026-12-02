@@ -69,7 +69,7 @@ CLAIMS = r'\b[a-z]+[- ]free\b|free from|safe for|suitable for'
 MENTIONS = [
     (r'anchov', {'caesar'}, 'anchovy'),
     (r'beef fat', {'reuben', 'hamburger', 'steakfrites'}, 'beef fat'),
-    (r'honey', {'schnitzel', 'semifreddo'}, 'honey'),
+    (r'honey', {'schnitzel'}, 'honey'),
     (r'\bbrin', {'caesar', 'schnitzel'}, 'brine'),
 ]
 
@@ -217,13 +217,13 @@ def build():
     has('mash', 'service', 'Pasta spoon')
     has('mixedleaf', 'service', 'Starter fork')
     has('greensbeans', 'service', 'Starter fork')
-    for did in ('tiramisu', 'lemonpie', 'beignet'):
+    for did in ('tiramisu', 'beignet'):
         has(did, 'service', 'Dessert spoon and starter fork')
-    for did in ('cremoso', 'semifreddo'):
+    for did in ('cremoso',):
         need(D[did].get('service') == 'Dessert spoon.', f'{did}: no longer "Dessert spoon." only: the table lesson says spoon only')
     has('tiramisu', 'alcohol', 'Disaronno and marsala')
     has('peppercorn', 'alcohol', 'brandy and port')
-    has('semifreddo', 'alcohol', 'brandy')
+    has('icecream', 'alcohol', 'limoncello')
     need(len(SECTIONS) == 6, 'the guide says "six sections"')
     need(all(any(d['section'] == s for d in D.values()) for s in SEC), 'a section has no dishes')
 

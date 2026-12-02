@@ -35,6 +35,8 @@ A = {
     'catch': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
     'pigs': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
     'salsaverde': dict(raw='', contains=[], open=True),   # on the 2 December 2026 menu; no allergen list given yet
+    'tartetatin': dict(raw='', contains=[], open=True),   # on the 2 December 2026 dessert menu; no allergen list given yet
+    'icecream': dict(raw='', contains=[], open=True),   # on the 2 December 2026 dessert menu; no allergen list given yet
     # ---- bar snacks
     'caviar': dict(raw='Fish & Gluten, and Dairy. (Given by Bar Finch on 10 November 2026.)',
         contains=['fish', 'gluten', 'milk']),
@@ -75,12 +77,8 @@ A = {
                        contains=['sulphites']),
     'tiramisu': dict(raw='Milk, egg, gluten, sulphites',
                      contains=['milk', 'eggs', 'gluten', 'sulphites']),
-    'lemonpie': dict(raw='Gluten, Eggs, Milk. (Given by Bar Finch on 10 November 2026.)',
-        contains=['gluten', 'eggs', 'milk']),
     'cremoso': dict(raw='Milk, Eggs.',
                     contains=['milk', 'eggs']),
-    'semifreddo': dict(raw='Milk, egg; sulphites.',
-                       contains=['milk', 'eggs', 'sulphites']),
     'beignet': dict(raw='Gluten, egg, milk. (Given by Bar Finch on 10 November 2026.)',
         contains=['gluten', 'eggs', 'milk']),
 }
@@ -99,12 +97,19 @@ QUERIES = {
         ('fish', 'The dish is salmon.'),
     ],
     'steamers': [
-        ('molluscs', 'Steamers are clams.'),
+        ('molluscs', 'The dish is steamed clams.'),
         ('milk', 'Served with garlic butter.'),
     ],
     'halflobster': [
         ('crustaceans', 'The dish is lobster.'),
         ('sulphites', 'Served with fries, and the fries entry lists sulphites.'),
+    ],
+    'tartetatin': [
+        ('gluten', 'A tarte Tatin is baked under pastry.'),
+        ('milk', 'A tarte Tatin is normally made with butter.'),
+    ],
+    'icecream': [
+        ('milk', 'The dish is ice cream.'),
     ],
     'pasta': [
         ('gluten', 'The dish is pasta.'),

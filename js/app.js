@@ -583,10 +583,11 @@
   }
   function quizzesPage() {
     var best = store.get('best', {});
-    return '<p class="eyebrow">Training · Practice</p><h1>Quizzes</h1><p class="lede">Ten questions at a time, built from the menu as it is today. Dishes you get wrong go into a flashcard deck so you can go over them.</p>' +
+    return '<p class="eyebrow">Training · Practice</p><h1>Quizzes</h1><p class="lede">Up to ten questions at a time, built from the menu as it is today. Dishes you get wrong go into a flashcard deck so you can go over them.</p>' +
       '<div class="tgrid">' + Object.keys(QUIZ).map(function (k) {
         var q = QUIZ[k];
-        return '<a class="tcard" href="#train-quiz-' + k + '"><b>' + esc(q.t) + '</b><span>' + esc(q.d) + '</span><small>' + (best[k] != null ? 'Best: ' + best[k] + ' / 10' : '10 questions') + '</small></a>';
+        var n = k === 'cutlery' ? Math.min(10, D.dishes.filter(cutleryOf).length) : 10;   /* one question per dish that has a cutlery note */
+        return '<a class="tcard" href="#train-quiz-' + k + '"><b>' + esc(q.t) + '</b><span>' + esc(q.d) + '</span><small>' + (best[k] != null ? 'Best: ' + Math.min(best[k], n) + ' / ' + n : n + ' questions') + '</small></a>';
       }).join('') + '</div>';
   }
   function quizPage(mode) {
